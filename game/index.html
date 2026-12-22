@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KART PANTAI — Balapan Kart di Pantai Tropis</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: linear-gradient(180deg, #0e9fc4 0%, #17c3dd 45%, #f7dd9a 100%);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    overflow: hidden;
+  }
+  #wrap {
+    height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 8px;
+  }
+  canvas {
+    width: min(100vw, calc(100vh * 1.6));
+    aspect-ratio: 1280 / 800;
+    display: block;
+    border-radius: 10px;
+    box-shadow: 0 18px 50px rgba(4, 60, 90, 0.45);
+    background: #17c3dd;
+    touch-action: none;
+  }
+  #hint {
+    position: fixed; left: 0; right: 0; bottom: 4px;
+    text-align: center; pointer-events: none;
+    color: #073b5c; font-size: 14px; font-weight: 600;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+  }
+  .shot #hint { display: none; }
+  .shot canvas { border-radius: 0; box-shadow: none; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="800"></canvas>
+  <div id="hint">W/↑ gas · A/D belok · Shift drift · E pakai item · P jeda · R ulang · M suara · tahan klik = gas</div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).has('shot')) {
+    document.documentElement.classList.add('shot');
+  }
+</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
