@@ -1,0 +1,1 @@
+{"description":"KART PANTAI — kart racer 2D top-down cerah di pantai tropis, dibuat untuk make.fun","name":"kart-pantai","private":true,"scripts":{"build":"node main.ts out","start":"node serve.ts"},"type":"module","version":"1.0.0"}
